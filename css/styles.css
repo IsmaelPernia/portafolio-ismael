@@ -1,0 +1,431 @@
+/* ==========================================================================
+   DEVPORTFOLIO — Estilos Personalizados, Glassmorphism y Animaciones
+   Paleta Principal:
+   - Fondo Principal: #0B0E14
+   - Fondo Secundario / Superficies: #10141D / #131824
+   - Acento Primario (Naranja Vibrante): #FF7A00
+   - Acento Secundario (Ámbar): #F59E0B
+   ========================================================================== */
+
+:root {
+  --bg-primary: #0B0E14;
+  --bg-secondary: #10141D;
+  --bg-card: rgba(18, 23, 34, 0.72);
+  --accent-orange: #FF7A00;
+  --accent-amber: #F59E0B;
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(255, 122, 0, 0.45);
+}
+
+/* Base y Scroll Suave */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: var(--bg-primary);
+  color: #F8FAFC;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  overflow-x: hidden;
+  selection-background-color: rgba(255, 122, 0, 0.3);
+}
+
+::selection {
+  background: rgba(255, 122, 0, 0.28);
+  color: #FFFFFF;
+}
+
+/* Barra de desplazamiento personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0E14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2636;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7A00;
+}
+
+/* ==========================================================================
+   Utilidades de Fondo, Halos y Divisores
+   ========================================================================== */
+
+.bg-noise-grid {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.section-divider {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-divider::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 75%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 122, 0, 0.42), transparent);
+}
+
+/* Texto con degradado Naranja/Ámbar */
+.text-gradient-amber {
+  background: linear-gradient(135deg, #FF7A00 0%, #F59E0B 60%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Firma manuscrita decorativa (Sección Sobre Mí) */
+.font-signature {
+  font-family: 'Caveat', cursive;
+}
+
+/* ==========================================================================
+   Efectos Glassmorphism (Tarjetas y Paneles)
+   ========================================================================== */
+
+.glass-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(22, 28, 42, 0.78) 0%, rgba(14, 18, 27, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 122, 0, 0.42);
+  box-shadow:
+    0 18px 40px -12px rgba(0, 0, 0, 0.7),
+    0 0 28px -6px rgba(255, 122, 0, 0.18),
+    inset 0 1px 0 0 rgba(255, 166, 77, 0.18);
+}
+
+/* Resplandor ámbar en la esquina superior derecha (Estilo tarjetas Servicios) */
+.service-card {
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: -45px;
+  right: -45px;
+  width: 150px;
+  height: 150px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.22) 0%, rgba(245, 158, 11, 0.06) 50%, transparent 72%);
+  pointer-events: none;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  opacity: 0.75;
+}
+
+.service-card:hover::before {
+  transform: scale(1.35);
+  opacity: 1;
+}
+
+/* Botón Principal Naranja con Halo */
+.btn-primary-orange {
+  background: linear-gradient(135deg, #FF7A00 0%, #F59E0B 100%);
+  color: #0B0E14;
+  font-weight: 700;
+  box-shadow:
+    0 6px 22px -4px rgba(255, 122, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary-orange:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px -4px rgba(255, 122, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.05);
+}
+
+.btn-primary-orange:active {
+  transform: translateY(0);
+}
+
+/* Botón Outline de Cristal */
+.btn-glass-outline {
+  background: rgba(19, 24, 36, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F1F5F9;
+  transition: all 0.28s ease;
+}
+
+.btn-glass-outline:hover {
+  border-color: rgba(255, 122, 0, 0.6);
+  background: rgba(255, 122, 0, 0.08);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -6px rgba(255, 122, 0, 0.22);
+}
+
+/* ==========================================================================
+   Hero: Anillo Orbital Iluminado y Badges Flotantes
+   ========================================================================== */
+
+.orbital-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Halo cálido central detrás de la foto */
+.orbital-glow-core {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 122, 0, 0.24) 0%,
+    rgba(245, 158, 11, 0.10) 42%,
+    rgba(11, 14, 20, 0) 72%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+/* Anillo luminoso principal */
+.orbital-ring-main {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 122, 0, 0.55);
+  box-shadow:
+    0 0 28px rgba(255, 122, 0, 0.35),
+    inset 0 0 24px rgba(255, 122, 0, 0.22);
+  pointer-events: none;
+}
+
+/* Destellos giratorios sobre el anillo principal */
+.orbital-ring-spin {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: #FFB347;
+  border-left-color: rgba(255, 122, 0, 0.85);
+  filter: drop-shadow(0 0 10px rgba(255, 136, 0, 0.85));
+  animation: orbitRotate 16s linear infinite;
+  pointer-events: none;
+}
+
+/* Órbita exterior punteada sutil */
+.orbital-ring-outer {
+  position: absolute;
+  width: 96%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  border: 1px dashed rgba(245, 158, 11, 0.24);
+  animation: orbitRotateReverse 32s linear infinite;
+  pointer-events: none;
+}
+
+/* Punto brillante (satélite) sobre la órbita */
+.orbital-ring-spin::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 11%;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #FFF7ED;
+  box-shadow: 0 0 14px 4px #FF7A00, 0 0 26px 8px rgba(245, 158, 11, 0.7);
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitRotateReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Badges tecnológicos flotantes alrededor del retrato */
+.floating-badge {
+  background: rgba(16, 20, 29, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.65),
+    0 0 16px -4px rgba(255, 122, 0, 0.16);
+  animation: floatBob 4.8s ease-in-out infinite;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.floating-badge:hover {
+  border-color: rgba(255, 122, 0, 0.6);
+}
+
+.floating-delay-1 { animation-delay: 0s; }
+.floating-delay-2 { animation-delay: 0.9s; }
+.floating-delay-3 { animation-delay: 1.8s; }
+.floating-delay-4 { animation-delay: 2.7s; }
+.floating-delay-5 { animation-delay: 3.4s; }
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Cursor parpadeante en el subtítulo del Hero */
+.typing-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.15em;
+  background-color: #FF7A00;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  box-shadow: 0 0 8px #FF7A00;
+  animation: blinkCursor 1s infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Barras de Progreso de Habilidades
+   ========================================================================== */
+
+.skill-bar-fill {
+  width: 0%;
+  background: linear-gradient(90deg, #FF7A00 0%, #F59E0B 85%, #FBBF24 100%);
+  box-shadow: 0 0 14px rgba(255, 122, 0, 0.45);
+  border-radius: 9999px;
+  position: relative;
+  transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #FFFBEB;
+  box-shadow: 0 0 10px 2px #FF7A00;
+}
+
+/* ==========================================================================
+   Animaciones de Entrada al Hacer Scroll (Scroll Reveal)
+   ========================================================================== */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Engranaje lento para tarjeta de proyecto en construcción */
+.spin-slow {
+  animation: orbitRotate 12s linear infinite;
+}
+
+/* Estado activo en enlaces del Navbar */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #FF7A00, #F59E0B);
+  box-shadow: 0 0 8px rgba(255, 122, 0, 0.7);
+  transition: width 0.28s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #FF7A00;
+}
+
+/* Inputs del formulario de contacto */
+.form-input-dark {
+  background: rgba(16, 20, 29, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #F8FAFC;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.form-input-dark::placeholder {
+  color: #64748B;
+}
+
+.form-input-dark:focus {
+  outline: none;
+  border-color: rgba(255, 122, 0, 0.65);
+  background: rgba(20, 26, 38, 0.95);
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.14);
+}
+
+/* Respeto a preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbital-ring-spin,
+  .orbital-ring-outer,
+  .floating-badge,
+  .spin-slow,
+  .typing-cursor {
+    animation: none !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
